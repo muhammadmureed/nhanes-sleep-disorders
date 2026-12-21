@@ -1,3 +1,4 @@
+import ast
 from pathlib import Path
 import joblib
 import numpy as np
@@ -77,13 +78,38 @@ def load_model():
 def load_table(path):
     return pd.read_csv(path)
 
+PARAM_LABELS = {
+    "max_depth": "Max Depth",
+    "min_samples_leaf": "Minimum Samples per Leaf",
+    "class_weight": "Class Weight",
+    "C": "C",
+    "n_neighbors": "Neighbors",
+    "weights": "Weights",
+}
+
+def format_params(raw_params):
+    try:
+        params = ast.literal_eval(str(raw_params))
+    except (ValueError, SyntaxError):
+        return str(raw_params)
+    if not isinstance(params, dict):
+        return str(raw_params)
+    ordered_keys = ["model__max_depth", "model__min_samples_leaf", "model__class_weight"]
+    keys = [k for k in ordered_keys if k in params] + [k for k in params if k not in ordered_keys]
+    parts = []
+    for k in keys:
+        short_key = k.replace("model__", "")
+        label = PARAM_LABELS.get(short_key, short_key.replace("_", " ").title())
+        val = params[k]
+        val_text = val.capitalize() if isinstance(val, str) else str(val)
+        parts.append(f"{label}: {val_text}")
+    return " | ".join(parts)
+
 def render_home(cv_df, test_df):
     st.title("Sleep Habits and Reported Sleep Disorders")
     st.write(
-        "This app uses the saved scikit-learn pipeline trained on the CDC/NCHS NHANES "
-        "2007-08 Sleep Disorders questionnaire (SLQ_E.xpt). Given ten sleep-habit inputs, "
-        "it estimates whether a respondent pattern resembles past Yes answers to SLQ060 "
-        "(ever told by a doctor or health professional they have a sleep disorder)."
+        "We used the NHANES 2007–08 dataset to study the relationship between sleep habits "
+        "and reported sleep disorders. The model uses ten questionnaire responses to make a prediction."
     )
 
     st.subheader("Limitations")
@@ -95,14 +121,14 @@ def render_home(cv_df, test_df):
     )
 
     best_row = cv_df.iloc[0]
-    st.subheader("Model Selected From 5-Fold Cross-Validation")
+    st.subheader("Selected Model")
     col1, col2, col3 = st.columns(3)
     col1.metric("Selected model", str(best_row["model"]))
     col2.metric("Mean CV Macro F1", f"{float(best_row['mean_macro_f1']):.4f}")
     col3.metric("Mean CV Recall (yes)", f"{float(best_row['mean_recall_yes']):.4f}")
-    st.caption(f"Selected parameters: {best_row['best_params']}")
+    st.caption(format_params(best_row["best_params"]))
 
-    st.subheader("Held-Out Test Comparison (Table 5)")
+    st.subheader("Model Performance")
     st.dataframe(test_df, hide_index=True, width="stretch")
 
     st.subheader("5-Fold Cross-Validation Summary")
@@ -113,7 +139,7 @@ def render_home(cv_df, test_df):
         st.image(str(CM_IMAGE_PATH), caption="Actual labels on rows, predicted labels on columns.")
 
 def render_predict(model):
-    st.title("Questionnaire Prediction Demo")
+    st.title("Sleep Disorder Prediction")
     st.write(
         "Fill in the ten questionnaire items below and submit. Then change one answer "
         "and submit again to compare the previous and updated outputs side by side."
@@ -188,7 +214,7 @@ def render_predict(model):
         label_text = "Yes (1)" if curr["pred"] == 1 else "No (0)"
         st.subheader("Current Output")
         m1, m2 = st.columns(2)
-        m1.metric("Predicted SLQ060 class", label_text)
+        m1.metric("Predicted Response", label_text)
         m2.metric("Model score for a reported sleep disorder", f"{curr['prob_yes']:.4f}")
         st.caption(
             "This score comes from a class-weighted model trained on NHANES 2007-08 survey "
