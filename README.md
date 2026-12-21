@@ -4,6 +4,8 @@ BS-V Machine Learning semester project at Sukkur IBA University (Fall 2026).
 
 This project checks whether ten self-reported sleep-habit questions from the 2007-08 NHANES Sleep Disorders questionnaire (`SLQ_E.xpt`) help predict whether a respondent answered Yes to `SLQ060` (ever told by a doctor or health professional they have a sleep disorder).
 
+**Live Streamlit App:** https://nhanes-sleep-disorders.streamlit.app/
+
 ## Team Division
 
 | Team member | Share | Main tasks |
