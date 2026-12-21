@@ -1,0 +1,5 @@
+class_weight,C,mean_cv_macro_f1,mean_cv_recall_yes,l2_coef_norm,max_abs_coef
+None,0.1,0.5071,0.0285,1.558,0.7657
+None,10.0,0.5137,0.0362,2.1243,0.9677
+balanced,0.1,0.554,0.6021,1.9328,0.9151
+balanced,10.0,0.5578,0.602,2.2121,1.1022

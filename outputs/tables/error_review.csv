@@ -1,0 +1,7 @@
+type,test_row,test_SEQN,actual,predicted,prob_yes,test_SLD010H,test_SLD020M,test_SLQ040,neighbor_train_SEQN,neighbor_actual,neighbor_SLD010H,neighbor_SLD020M,neighbor_SLQ040,distance,shared_cols,diff_cols
+FP,0,44536,0,1,0.5715,6.0,60.0,0.0,45751,1,6.0,60.0,0.0,2.0,"SLD010H, SLD020M, SLQ030, SLQ040, SLQ090, SLQ100, SLQ110, SLQ130",SLQ080: test=3 vs train=4; SLQ120: test=3 vs train=4
+FP,3,43071,0,1,0.5609,7.0,5.0,1.0,46523,1,7.0,5.0,0.0,2.0,"SLD010H, SLD020M, SLQ080, SLQ090, SLQ100, SLQ110, SLQ120, SLQ130",SLQ030: test=2 vs train=0; SLQ040: test=1 vs train=0
+FP,5,44515,0,1,0.7835,3.0,20.0,,41528,1,4.0,10.0,3.0,2.5915,"SLQ080, SLQ090, SLQ100, SLQ110, SLQ130",SLD010H: test=3 vs train=4; SLD020M: test=20 vs train=10; SLQ030: test=NaN vs train=3; SLQ040: test=NaN vs train=3; SLQ120: test=0 vs train=4
+FN,51,48609,1,0,0.3846,7.0,60.0,0.0,44377,0,6.0,60.0,0.0,1.5699,"SLD020M, SLQ030, SLQ040, SLQ080, SLQ090, SLQ100, SLQ110, SLQ130",SLD010H: test=7 vs train=6; SLQ120: test=3 vs train=4
+FN,87,47659,1,0,0.357,7.0,5.0,0.0,46722,0,8.0,30.0,0.0,1.4267,"SLQ030, SLQ040, SLQ080, SLQ090, SLQ100, SLQ110, SLQ120, SLQ130",SLD010H: test=7 vs train=8; SLD020M: test=5 vs train=30
+FN,91,50558,1,0,0.357,7.0,60.0,,49597,0,8.0,60.0,0.0,2.113,"SLD020M, SLQ030, SLQ080, SLQ090, SLQ110, SLQ130",SLD010H: test=7 vs train=8; SLQ040: test=NaN vs train=0; SLQ100: test=4 vs train=0; SLQ120: test=3 vs train=0

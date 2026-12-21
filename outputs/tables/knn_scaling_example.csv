@@ -1,0 +1,3 @@
+representation,train_SEQN_A,train_SEQN_B,SLD010H_diff,SLD020M_diff,total_euclidean_dist,SLD020M_pct_of_sq_dist,SLD010H_pct_of_sq_dist,freq_OHE_pct_of_sq_dist
+Unscaled time fields + OHE,41572,50165,-2.0,15.0,15.5885,92.59,1.65,5.76
+Scaled time fields + OHE,41572,50165,-2.0,15.0,4.0527,3.44,11.32,85.24

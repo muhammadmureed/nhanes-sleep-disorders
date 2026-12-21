@@ -1,0 +1,5 @@
+model,accuracy_mean,precision_yes_mean,recall_yes_mean,f1_yes_mean,macro_f1_mean,macro_f1_std
+Majority rule,0.9259,0.0,0.0,0.0,0.4808,0.0001
+Logistic regression,0.9255,0.4594,0.0362,0.0666,0.5139,0.0193
+Decision tree,0.8664,0.1371,0.1525,0.1442,0.5359,0.0082
+KNN,0.9219,0.3483,0.0594,0.1013,0.5302,0.0115

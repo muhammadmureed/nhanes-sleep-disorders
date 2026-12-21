@@ -1,0 +1,29 @@
+column,status,raw_nulls,description,reason
+SEQN,id_only,0,Respondent sequence number (ID),ID only for row tracking; excluded from model features
+SLD010H,kept,0,Usual hours of sleep on weekdays/workdays,Included in Table 3 allowlist
+SLD020M,kept,0,Minutes to fall asleep at bedtime,Included in Table 3 allowlist
+SLQ030,kept,0,How often snore (past 12 months),Included in Table 3 allowlist
+SLQ040,kept,0,"How often snort, gasp, or stop breathing",Included in Table 3 allowlist
+SLQ050,excluded_care,0,Ever told doctor had trouble sleeping,Prior care or treatment leakage; excluded by project plan
+SLQ060,target,0,Ever told by doctor have sleep disorder,"Recoded to binary target (1=Yes, 0=No); excluded from features"
+SLQ070A,excluded_followup,6245,Sleep disorder follow-up: Sleep Apnea,Skip-pattern leakage: only asked when SLQ060 is Yes
+SLQ070B,excluded_followup,6439,Sleep disorder follow-up: Insomnia,Skip-pattern leakage: only asked when SLQ060 is Yes
+SLQ070C,excluded_followup,6528,Sleep disorder follow-up: Restless Legs,Skip-pattern leakage: only asked when SLQ060 is Yes
+SLQ070D,excluded_followup,6472,Sleep disorder follow-up: Other,Skip-pattern leakage: only asked when SLQ060 is Yes
+SLQ080,kept,0,Trouble falling asleep (past month),Included in Table 3 allowlist
+SLQ090,kept,0,Wake up during night (past month),Included in Table 3 allowlist
+SLQ100,kept,0,Wake up too early in morning (past month),Included in Table 3 allowlist
+SLQ110,kept,0,Feel unrested during day (past month),Included in Table 3 allowlist
+SLQ120,kept,0,Feel overly sleepy during day (past month),Included in Table 3 allowlist
+SLQ130,kept,0,Not get enough sleep (past month),Included in Table 3 allowlist
+SLQ140,excluded_care,0,How often take pills to help sleep,Prior care or treatment leakage; excluded by project plan
+SLQ150,excluded_other,0,Leg jerks while sleeping,Outside Table 3 allowlist
+SLQ160,excluded_other,0,Legs cramp while sleeping,Outside Table 3 allowlist
+SLQ170,excluded_other,0,Difficulty concentrating when tired,Outside Table 3 allowlist
+SLQ180,excluded_other,0,Difficulty remembering when tired,Outside Table 3 allowlist
+SLQ190,excluded_other,0,Difficulty eating when tired,Outside Table 3 allowlist
+SLQ200,excluded_other,0,Difficulty with a hobby when tired,Outside Table 3 allowlist
+SLQ210,excluded_other,0,Difficulty getting things done,Outside Table 3 allowlist
+SLQ220,excluded_other,0,Difficulty with finance when tired,Outside Table 3 allowlist
+SLQ230,excluded_other,0,Difficulty at work because tired,Outside Table 3 allowlist
+SLQ240,excluded_other,0,Difficulty on phone when tired,Outside Table 3 allowlist

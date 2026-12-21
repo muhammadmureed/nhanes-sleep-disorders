@@ -1,0 +1,4 @@
+case_name,predicted,prob_yes,SLD010H,SLD020M,SLQ030,SLQ040,SLQ080,SLQ090,SLQ100,SLQ110,SLQ120,SLQ130
+typical_case,0,0.35699769,7.0,15.0,1.0,0.0,1.0,1.0,0.0,1.0,1.0,1.0
+cap_values_case,1,0.94339071,12.0,60.0,3.0,3.0,4.0,4.0,4.0,4.0,4.0,4.0
+unknown_inputs_case,0,0.35699769,6.0,,,,2.0,2.0,1.0,2.0,1.0,2.0

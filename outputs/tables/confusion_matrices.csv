@@ -1,0 +1,5 @@
+model,TN,FP,FN,TP,total
+Majority rule,1210,0,97,0,1307
+Logistic regression,925,285,28,69,1307
+Decision tree,848,362,26,71,1307
+KNN,1201,9,90,7,1307
