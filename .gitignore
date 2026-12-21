@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.~lock.*
+.DS_Store
+data/raw/SLQ_E.xpt
